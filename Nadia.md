@@ -51,9 +51,11 @@ If you want to test the communication process without programming your own clien
     - the parameter i displays not only the content but also the header. Remember that we are interested in the location.
     - please note that we send a POST request without any data. This can also be done with `curl -k -i --data "" https://localhost:8080/nadia/engine/dialog`.
     -  you will receive a system utterance (i.e. the first system question), e.g. "How may I help you?"
-3. Send your answer, i.e. the user utterance, to the new URL that to received in the Location parameter in the last step, e.g. `curl -k --data "userUtterance=I+want+to+book+a+trip" https://localhost:8080/nadia/engine/dialog/d1`
+3. Send your answer, i.e. the user utterance, to the new URL that you received in the Location parameter in the last step, e.g. `curl -k --data "userUtterance=I+want+to+book+a+trip" https://localhost:8080/nadia/engine/dialog/d1`
     - please note that the data should be URL-encoded (separate parameters by `&` and replace spaces by `+`)
     - you should see the next system question, e.g. "Where do you want to start?"
 4. Answer the next question as in 3. `curl -k --data "userUtterance=I+want+to+start+in+Edinburgh" https://localhost:8080/nadia/engine/dialog/d1`
 5. Have a look at the current dialogue context <https://localhost:8080/nadia/engine/dialog/d1/context> 
 6. Repeat 4. until the dialogue is finished or you want to stop...
+    - please note that your dialogue may be destroyed if it is not accessed in a while
+    - too see all the current sessions call <https://localhost:8080/nadia/engine/status> 
