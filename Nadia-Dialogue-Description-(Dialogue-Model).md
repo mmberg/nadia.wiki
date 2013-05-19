@@ -4,7 +4,7 @@ The basis for Nadia is a dialogue model. A dialogue designer needs to specify a 
 
 In order to create the model in Java you should use the nadia-model project that you also find on Github. The definition in XML is a bit more effortful and error-prone. That's why we are planning to create a graphical development environment that helps you to create the XML file without having to write XML yourself.
 
-When you specify the model in Java, you can use the ´save()´ or `saveAs()` methods to generate an XML representation that you can load Nadia with.
+When you specify the model in Java, you can use the `save()` or `saveAs()` methods to generate an XML representation that you can load Nadia with.
 
 A very simple dialogue can be created like this:
 
@@ -19,7 +19,7 @@ A very simple dialogue can be created like this:
 		AQD aqd;
 		
 		//1
-		ito=new ITO("getDrinkDecision", "Where do you want to start?", false);	
+		ito=new ITO("getDepartureCity", "Where do you want to start?", false);	
 		task1.addITO(ito);
 		//an ITO is associated with AQDs (Abstract Question Description)
 		aqd=new AQD();
@@ -27,11 +27,39 @@ A very simple dialogue can be created like this:
 		ito.setAQD(aqd);	
 		
 		//2
-		ito=new ITO("getCity", "Where do you want to go?", false);	
+		ito=new ITO("getDestinationCity", "Where do you want to go?", false);	
 		task1.addITO(ito);
 		//an ITO is associated with AQDs
 		aqd=new AQD();
 		aqd.setType(new AQDType("fact.named_entity.non_animated.location.city"));
 		ito.setAQD(aqd);
 
-This will generate a dialogue (helloworld) that consists of one task (getCities). This task consists of two questions: one that asks for the departure and one that asks for the destination city (assuming that we are going to build a travel information system).
+This will generate a dialogue (helloworld) that consists of one task (getCities). This task consists of two questions: one that asks for the departure and one that asks for the destination city (assuming that we are going to build a travel information system). If you save this, the XML will look something like this (this extract is a bit simplified):
+
+	<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+	<dialog name="helloworld">
+    <tasks>
+        <task name="getCities">
+            <itos>
+                <ito name="getDepartureCity">
+                    <AQD>
+                        <type>
+                            <answerType>fact.named_entity.non_animated.location.city</answerType>
+                        </type>
+                    </AQD>
+                    <fallback_question>Where do you want to start?</fallback_question>
+                    <useLG>false</useLG>
+                </ito>
+                <ito name="getDestinationCity">
+                    <AQD>
+                        <type>
+                            <answerType>fact.named_entity.non_animated.location.city</answerType>
+                        </type>
+                    </AQD>
+                    <fallback_question>Where do you want to go?</fallback_question>
+                    <useLG>false</useLG>
+                </ito>
+            </itos>
+        </task>
+    </tasks>
+	</dialog>
