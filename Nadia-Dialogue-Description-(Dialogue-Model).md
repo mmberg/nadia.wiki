@@ -6,7 +6,7 @@ In order to create the model in Java you should use the nadia-model project that
 
 When you specify the model in Java, you can use the `save()` or `saveAs()` methods to generate an XML representation that you can load Nadia with.
 
-#Dialogues, Tasks and ITOs
+##Dialogues, Tasks and ITOs
 Every dialogue consists of tasks, i.e. a group of questions that ask information that are needed to execute this very task. A task can be to get the weather or to get trip information. Every XML file defines exactly one dialogue, that can consist of several tasks that consist of ITOs. An ITO is an information transfer object and represents the system question and the possible user answers to that question.
 
 A very simple dialogue can be created like this:
@@ -81,5 +81,5 @@ So what can we do now with this dialogue? Actually, not much more than answering
 
 At this point we also did not make use of language generation and instead used the fallback question. We will come back to language generation at a later point.
 
-#Actions
+##Actions
 A dialogue system needs to do something of course. We want to carry out a certain action, often this is the execution of a parameterised query to get information like the weather in a specific city.
