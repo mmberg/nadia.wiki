@@ -64,4 +64,14 @@ This will generate a dialogue (helloworld) that consists of one task (getCities)
     </tasks>
 	</dialog>
 
-If you start Nadia and do not specify a dialogue file, the default dialogue will be loaded. So if you want to use your just created dialogue you need to run Nadia with `-f path/to/file/name.xml` or call <https://localhost:8080/nadia/index2.html> (here you can upload your own dialogue). Afterwards (if you have initialised your dialogue) you can take a look at a box visualisation of your dialogue under <https://localhost:8080/nadia/engine/dialog/d1/xml>.
+If you start Nadia and do not specify a dialogue file, the default dialogue will be loaded. So if you want to use your just created dialogue, you need to run Nadia with `-f path/to/file/name.xml` or call <https://localhost:8080/nadia/index2.html> (here you can upload your own dialogue). Afterwards (if you have initialised your dialogue) you can take a look at a box visualisation of your dialogue under <https://localhost:8080/nadia/engine/dialog/d1/xml>.
+
+So what can we do now with this dialogue? Actually, not much more than answering two questions. We have not specified actions that should be executed. However, we also did not specify the answer. Wait, we did! We specified an answer type `fact.named_entity.non_animated.location.city`. This lets the system now that we ask for cities. We do not need to specify a parser. The system already comes with interpretation facilities. However, at the moment and for this demo you can only use one of the following cities:
+* Edinburgh
+* Glasgow
+* Aberdeen
+* Portree
+* Uig
+* Balloch
+* Inverness
+* Malaig
