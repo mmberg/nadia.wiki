@@ -63,3 +63,5 @@ This will generate a dialogue (helloworld) that consists of one task (getCities)
         </task>
     </tasks>
 	</dialog>
+
+If you start Nadia and do not specify a dialogue file, the default dialogue will be loaded. So if you want to use your just created dialogue you need to run Nadia with `-f path/to/file/name.xml` or call <https://localhost:8080/nadia/index2.html> (here you can upload your own dialogue).
