@@ -6,6 +6,9 @@ In order to create the model in Java you should use the nadia-model project that
 
 When you specify the model in Java, you can use the `save()` or `saveAs()` methods to generate an XML representation that you can load Nadia with.
 
+#Dialogues, Tasks and ITOs
+Every dialogue consists of tasks, i.e. a group of questions that ask information that are needed to execute this very task. A task can be to get the weather or to get trip information. Every XML file defines exactly one dialogue, that can consist of several tasks that consist of ITOs. An ITO is an information transfer object and represents the system question and the possible user answers to that question.
+
 A very simple dialogue can be created like this:
 
 		Dialog dialog = new Dialog("helloworld");
