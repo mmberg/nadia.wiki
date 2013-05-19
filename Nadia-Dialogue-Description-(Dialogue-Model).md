@@ -69,7 +69,7 @@ This will generate a dialogue (helloworld) that consists of one task (getCities)
 
 If you start Nadia and do not specify a dialogue file, the default dialogue will be loaded. So if you want to use your just created dialogue, you need to run Nadia with `-f path/to/file/name.xml` or call <https://localhost:8080/nadia/index2.html> (here you can upload your own dialogue). Afterwards (if you have initialised your dialogue) you can take a look at a box visualisation of your dialogue under <https://localhost:8080/nadia/engine/dialog/d1/xml>.
 
-So what can we do now with this dialogue? Actually, not much more than answering two questions. We have not specified actions that should be executed. However, we also did not specify the answer. Wait, we did! We specified an answer type `fact.named_entity.non_animated.location.city`. This lets the system now that we ask for cities. We do not need to specify a parser. The system already comes with interpretation facilities. However, at the moment and for this demo you can only use one of the following cities:
+So what can we do now with this dialogue? Actually, not much more than answering two questions. We have not specified actions that should be executed. However, we also did not specify the answer. Wait, we did! We specified an answer type `fact.named_entity.non_animated.location.city`. This lets the system now that we ask for cities. We do not need to specify a parser. The system already comes with interpretation facilities. However, at the moment and for this demo you can only use the following cities:
 * Edinburgh
 * Glasgow
 * Aberdeen
@@ -82,4 +82,7 @@ So what can we do now with this dialogue? Actually, not much more than answering
 At this point we also did not make use of language generation and instead used the fallback question. We will come back to language generation at a later point.
 
 ##Actions
-A dialogue system needs to do something of course. We want to carry out a certain action, often this is the execution of a parameterised query to get information like the weather in a specific city.
+A dialogue system needs to do something of course. We want to carry out a certain action, often this is the execution of a parameterised query to get information like the weather in a specific city. To execute actions, we use action objects. At the moment we have three different types:
+* Java Class Loader (JavaAction): load and execute a compiled java class
+* Groovy (GroovyAction): write a Groovy Script
+* HTTP (HTTPAction): send a POST or GET request, get an XML answer and extract the result via XPath
