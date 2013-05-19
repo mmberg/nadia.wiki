@@ -12,15 +12,15 @@ Moreover, we offer a war-file that can be deployed on a Jetty or Tomcat server.
 ### Command Line Interface
 > usage: nadia [-f <arg>] [-h] [-i <console, rest>] [-r <arg>] [-s <arg>]
 
-> -f,--file <arg> .................. specify dialogue path and file, e.g. -f /res/dialogue1.xml
+> -f,--file <arg> => specify dialogue path and file, e.g. -f /res/dialogue1.xml
 
-> -h,--help ........................ print this message
+> -h,--help => print this message
 
-> -i,--interface <console, rest> ... select user interface
+> -i,--interface <console, rest> => select user interface
 
-> -r,--resource <arg> .............. load dialogue (by name) from resources, e.g. -r dialogue1
+> -r,--resource <arg> => load dialogue (by name) from resources, e.g. -r dialogue1
 
-> -s,--store <arg> ................. load dialogue (by name) from internal store, e.g. -s dialogue1
+> -s,--store <arg> => load dialogue (by name) from internal store, e.g. -s dialogue1
 
 ### REST
 If you have started Nadia as a REST service (locally or on an application server), you can test the application by calling the URL http(s)://SERVER:PORT/nadia, e.g. [https://localhost:8080/nadia](https://localhost:8080/nadia). Please note that the embedded server uses https while the deployed version only uses http.
