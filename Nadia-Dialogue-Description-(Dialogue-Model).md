@@ -82,7 +82,7 @@ So what can we do now with this dialogue? Actually, not much more than answering
 At this point we also did not make use of language generation and instead used the fallback question. We will come back to language generation at a later point.
 
 ##Actions
-A dialogue system needs to do something of course. We want to carry out a certain action, often this is the execution of a parameterised query to get information like the weather in a specific city. To execute actions, we use action objects. At the moment we have three different types:
+A dialogue system needs to do something of course. We want to carry out a certain action. Often this is the execution of a parameterised query to get information like the weather in a specific city. To execute actions, we use action objects. At the moment we have three different types:
 * Java Class Loader (JavaAction): load and execute a compiled java class
 * Groovy (GroovyAction): write a Groovy Script
 * HTTP (HTTPAction): send a POST or GET request, get an XML answer and extract the result via XPath
