@@ -16,7 +16,7 @@ Moreover, we offer a war-file that can be deployed on a Jetty or Tomcat server.
 
 > -h,--help => print this message
 
-> -i,--interface <console, rest> => select user interface
+> -i,--interface <console, rest> => select user interface, e.g. -i rest or -i console
 
 > -r,--resource <arg> => load dialogue (by name) from resources, e.g. -r dialogue1
 
