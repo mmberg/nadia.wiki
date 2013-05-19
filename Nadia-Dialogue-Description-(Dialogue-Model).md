@@ -8,10 +8,10 @@ When you specify the model in Java, you can use the ´save()´ or `saveAs()` met
 
 A very simple dialogue can be created like this:
 
-		Dialog dialog = new Dialog("dummy1");
+		Dialog dialog = new Dialog("helloworld");
 				
 		//a dialog consists of tasks
-		Task task1=new Task("bsp");
+		Task task1=new Task("getCities");
 		dialog.addTask(task1);
 		
 		//a task consists of ITOs (Information Transfer Objects)
@@ -19,11 +19,11 @@ A very simple dialogue can be created like this:
 		AQD aqd;
 		
 		//1
-		ito=new ITO("getDrinkDecision", "Would you like a drink?", false);	
+		ito=new ITO("getDrinkDecision", "Where do you want to start?", false);	
 		task1.addITO(ito);
 		//an ITO is associated with AQDs (Abstract Question Description)
 		aqd=new AQD();
-		aqd.setType(new AQDType("decision"));
+		aqd.setType(new AQDType("fact.named_entity.non_animated.location.city"));
 		ito.setAQD(aqd);	
 		
 		//2
@@ -32,10 +32,6 @@ A very simple dialogue can be created like this:
 		//an ITO is associated with AQDs
 		aqd=new AQD();
 		aqd.setType(new AQDType("fact.named_entity.non_animated.location.city"));
-		ito.setAQD(aqd);	
-				
-		//3
-		ito=new ITO("getDate", "When do you want to leave?");	
-		task1.addITO(ito);
-		aqd=new AQD(new AQDType("fact.temporal.date"), new AQDContext("begin","trip"), new AQDForm()); //TODO politeness and formality set on dialogue level
-		ito.setAQD(aqd);	
+		ito.setAQD(aqd);
+
+This will generate a dialogue (helloworld) that consists of one task (getCities). This task consists of two questions: one that asks for the departure and one that asks for the destination city (assuming that we are going to build a travel information system).
