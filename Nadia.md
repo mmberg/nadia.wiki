@@ -12,18 +12,21 @@ Moreover, we offer a war-file that can be deployed on a Jetty or Tomcat server.
 ### Command Line Interface
 > usage: nadia [-f <arg>] [-h] [-i <console, rest>] [-r <arg>] [-s <arg>]
 
-> -f,--file <arg> => specify dialogue path and file, e.g. -f /res/dialogues/dialogue1.xml
-the root of the path refers to the root of the war-file or the directory where the jar resides in
+> -f,--file <arg> => specify dialogue path and file, e.g. -f /path/to/dialogue1.xml
+
+The root of the path refers to the root of the war-file or the directory where the jar resides in
 
 > -h,--help => print this message
 
 > -i,--interface <console, rest> => select user interface, e.g. -i rest or -i console
 
 > -r,--resource <arg> => load dialogue (by name) from resources, e.g. -r dialogue1
-no path required. Indicate a file name (without extension) that exists in the dialogue resources directory /res/dialogues
+
+No path required. Indicate a file name (without extension) that exists in the dialogue resources directory /res/dialogues.
 
 > -s,--store <arg> => load dialogue (by name) from internal store, e.g. -s dialogue1
-loads an in-memory dialogue, i.e. a dialogue that has been designed not as XML but as a Java Object within Nadia 
+
+Loads an in-memory dialogue, i.e. a dialogue that has been designed not as XML but as a Java Object within Nadia and given a name.
 
 ### REST
 If you have started Nadia as a REST service (locally or on an application server), you can test the application by calling the URL http(s)://SERVER:PORT/nadia, e.g. [https://localhost:8080/nadia](https://localhost:8080/nadia). Please note that the embedded server uses https while the deployed version only uses http.
