@@ -3,13 +3,13 @@ Nadia stands for Natural Dialogue System and is a set of components that deals w
 Hence, the goal of Nadia is to offer an approach to design dialogues without having to code parsers, dialogue strategies or complex behaviour. The basis is a dialogue model that can be automatically processed by Nadia. The task of the dialogue designer is to only specify the questions and their properties. You will learn more about this model later. Currently, the main usage of Nadia is in dialogue system related university courses.
 
 ## Run Modes
-Nadia comes as a jar-file that can be run locally. We offer two runmodes that can be specified by command line arguments:
+Nadia comes as a jar-file that can be run locally. We offer two run modes that can be specified by command line arguments:
 * console
 * embedded REST service (Jetty)
 
 Moreover, we offer a war-file that can be deployed on a Jetty or Tomcat server.
 
-### Command Line Interface
+### Command Line Arguments
 > usage: nadia [-f <arg>] [-h] [-i <console, rest>] [-r <arg>] [-s <arg>]
 
 > -f,--file <arg> => specify dialogue path and file, e.g. -f /path/to/dialogue1.xml
@@ -29,7 +29,7 @@ No path required. Indicate a file name (without extension) that exists in the di
 Loads an in-memory dialogue, i.e. a dialogue that has been designed not as XML but as a Java Object within Nadia and given a name.
 
 ### REST
-If you have started Nadia as a REST service (locally or on an application server), you can test the application by calling the URL http(s)://SERVER:PORT/nadia, e.g. [https://localhost:8080/nadia](https://localhost:8080/nadia). Please note that the embedded server uses https while the deployed version only uses http.
+If you have started Nadia as a REST service (locally or on an Java Application Server), you can test the application by calling the URL http(s)://SERVER:PORT/nadia, e.g. [https://localhost:8080/nadia](https://localhost:8080/nadia). Please note that the embedded server uses https while the deployed version only uses http (if you don't configure it otherwise).
 
 ### Communication
 As a first step, any client needs to create a new dialogue instance on the server. This is done by a call to [/nadia/engine/dialog] (/nadia/engine/dialog) (we always assume the base URL http(s)://SERVER:PORT, e.g. [https://localhost:8080](https://localhost:8080) which would result in [https://localhost:8080/nadia/engine/dialog](https://localhost:8080/nadia/engine/dialog)). The system will return a new URL (e.g. [/nadia/engine/dialog/d1] (/nadia/engine/dialog/d1)) as a `Location` response header that the client must use for every subsequent communication. This url refers to the created dialogue and adds the dialogue ID, e.g. `d1`. Moreover, the first system utterance is sent to the client in the parameter `systemUtterance`. The first mentioned URL loads the default dialogue. Alternatively you could call [/nadia/engine/dialog/load] (/nadia/engine/dialog/load) and pass the content of a Nadia XML Dialogue Description as a `dialogxml` form parameter (file upload). 
@@ -41,3 +41,9 @@ Once a dialogue has been created, you can get more detailed information on
 * the status of the dialogue: [/nadia/engine/dialog/DIALOG_ID/context] (/nadia/engine/dialog/DIALOG_ID/context)
 
 Moreover, you can get information about the active sessions under [/nadia/engine/status] (/nadia/engine/status).
+
+### CURL
+If you want to test the communication process without programming your own client or using the existing web-interface, you may use `curl` like so:
+
+* `curl -X POST https://localhost:8080/nadia/engine/dialog`
+* `curl --data "userUtterance=I+want+to+book+a+trip" https://localhost:8080/nadia/engine/dialog/d1`
