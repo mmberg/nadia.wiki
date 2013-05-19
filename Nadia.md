@@ -57,5 +57,5 @@ If you want to test the communication process without programming your own clien
 4. Answer the next question as in 3. `curl -k --data "userUtterance=I+want+to+start+in+Edinburgh" https://localhost:8080/nadia/engine/dialog/d1`
 5. Have a look at the current dialogue context <https://localhost:8080/nadia/engine/dialog/d1/context> 
 6. Repeat 4. until the dialogue is finished or you want to stop...
-    - please note that your dialogue may be destroyed if it is not accessed in a while
+    - please note that your dialogue may have been destroyed if it had not been accessed in a while
     - too see all the current sessions call <https://localhost:8080/nadia/engine/status> 
