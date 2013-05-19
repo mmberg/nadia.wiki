@@ -75,3 +75,8 @@ So what can we do now with this dialogue? Actually, not much more than answering
 * Balloch
 * Inverness
 * Malaig
+
+At this point we also did not make use of language generation and instead used the fallback question. We will come back to language generation at a later point.
+
+#Actions
+A dialogue system needs to do something of course. We want to carry out a certain action, often this is the execution of a parameterised query to get information like the weather in a specific city.
