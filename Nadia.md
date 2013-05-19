@@ -46,11 +46,12 @@ Moreover, you can get information about the active sessions under [/nadia/engine
 If you want to test the communication process without programming your own client or using the existing web-interface, you may use `curl` like so:
 
 1. First start the server with the REST interface: `java -jar nadia.jar -i rest`
-2. Initialise the dialogue with `curl -k -X POST https://localhost:8080/nadia/engine/dialog`
+2. Initialise the dialogue with `curl -k -i -X POST https://localhost:8080/nadia/engine/dialog`
     - the parameter k disables SSL verification and may be necessary in case of an unsigned SSL certificate
-    - please note that we send a POST request without any data. This can also be done with `curl -k --data "" https://localhost:8080/nadia/engine/dialog`.
+    - the parameter i displays not only the content but also the header. Remember that we are interested in the location.
+    - please note that we send a POST request without any data. This can also be done with `curl -k -i --data "" https://localhost:8080/nadia/engine/dialog`.
     -  you will receive a system utterance (i.e. the first system question), e.g. "How may I help you?"
-3. Send your answer, i.e. the user utterance, to the new URL `curl -k --data "userUtterance=I+want+to+book+a+trip" https://localhost:8080/nadia/engine/dialog/d1`
+3. Send your answer, i.e. the user utterance, to the new URL that to received in the Location parameter in the last step, e.g. `curl -k --data "userUtterance=I+want+to+book+a+trip" https://localhost:8080/nadia/engine/dialog/d1`
     - please note that the data should be URL-encoded (separate parameters by `&` and replace spaces by `+`)
     - you should see the next system question, e.g. "Where do you want to start?"
 4. Answer the next question as in 3. `curl -k --data "userUtterance=I+want+to+start+in+Edinburgh" https://localhost:8080/nadia/engine/dialog/d1`
