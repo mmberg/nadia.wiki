@@ -8,5 +8,7 @@ Nadia comes as a jar-file that can be run locally. We offer two runmodes that ca
 Moreover, we offer a war-file that can be deployed on a Jetty or Tomcat server.
 
 ### REST
-If you have started Nadia as a REST service (locally or on an application server), you can test the application by calling the URL http(s)://SERVER:PORT/nadia, e.g. https://localhost:8080/nadia. Please note that the embedded server uses https while the deployed version only uses http.
+If you have started Nadia as a REST service (locally or on an application server), you can test the application by calling the URL http(s)://SERVER:PORT/nadia, e.g. [https://localhost:8080/nadia](https://localhost:8080/nadia). Please note that the embedded server uses https while the deployed version only uses http.
 
+### Communication
+As a first step any client needs to create a new dialogue instance on the server. This is done by a call to http(s)://SERVER:PORT/nadia/engine/create. The system will return a new URL (e.g. http(s)://SERVER:PORT/nadia/engine/dialog/d1) that the client must use for every subsequent communication. Moreover, the first system utterance is sent to the client.
