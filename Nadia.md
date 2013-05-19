@@ -9,13 +9,26 @@ Nadia comes as a jar-file that can be run locally. We offer two runmodes that ca
 
 Moreover, we offer a war-file that can be deployed on a Jetty or Tomcat server.
 
+### Command Line Interface
+> usage: nadia [-f <arg>] [-h] [-i <console, rest>] [-r <arg>] [-s <arg>]
+
+> -f,--file <arg> .................. specify dialogue path and file, e.g. -f /res/dialogue1.xml
+
+> -h,--help ........................ print this message
+
+> -i,--interface <console, rest> ... select user interface
+
+> -r,--resource <arg> .............. load dialogue (by name) from resources, e.g. -r dialogue1
+
+> -s,--store <arg> ................. load dialogue (by name) from internal store, e.g. -s dialogue1
+
 ### REST
 If you have started Nadia as a REST service (locally or on an application server), you can test the application by calling the URL http(s)://SERVER:PORT/nadia, e.g. [https://localhost:8080/nadia](https://localhost:8080/nadia). Please note that the embedded server uses https while the deployed version only uses http.
 
 ### Communication
-As a first, step any client needs to create a new dialogue instance on the server. This is done by a call to [/nadia/engine/dialog] (/nadia/engine/dialog) (we always assume the base URL http(s)://SERVER:PORT, e.g. [https://localhost:8080](https://localhost:8080) which would result in [https://localhost:8080/nadia/engine/dialog](https://localhost:8080/nadia/engine/dialog)). The system will return a new URL (e.g. [/nadia/engine/dialog/d1] (/nadia/engine/dialog/d1)) as a `Location` response header that the client must use for every subsequent communication. This url refers to the created dialogue and adds the dialogue ID, e.g. `d1`. Moreover, the first system utterance is sent to the client in the parameter `systemUtterance`. The first mentioned URL loads the default dialogue. Alternatively you could call [/nadia/engine/dialog/load] (/nadia/engine/dialog/load) and pass the content of a Nadia XML Dialogue Description as a `dialogxml` form parameter (file upload). 
+As a first step, any client needs to create a new dialogue instance on the server. This is done by a call to [/nadia/engine/dialog] (/nadia/engine/dialog) (we always assume the base URL http(s)://SERVER:PORT, e.g. [https://localhost:8080](https://localhost:8080) which would result in [https://localhost:8080/nadia/engine/dialog](https://localhost:8080/nadia/engine/dialog)). The system will return a new URL (e.g. [/nadia/engine/dialog/d1] (/nadia/engine/dialog/d1)) as a `Location` response header that the client must use for every subsequent communication. This url refers to the created dialogue and adds the dialogue ID, e.g. `d1`. Moreover, the first system utterance is sent to the client in the parameter `systemUtterance`. The first mentioned URL loads the default dialogue. Alternatively you could call [/nadia/engine/dialog/load] (/nadia/engine/dialog/load) and pass the content of a Nadia XML Dialogue Description as a `dialogxml` form parameter (file upload). 
 
-In the next step, the user wants to answer the question. You will need to get the text from the user and send it to the received url in the parameter `userUtterance`.
+In the next step, the user wants to answer the question. You will need to get the text from the user and send it to the received URL in the parameter `userUtterance`.
 
 Once a dialogue has been created, you can get more detailed information on
 * the loaded dialogue: [/nadia/engine/dialog/DIALOG_ID/xml] (/nadia/engine/dialog/DIALOG_ID/xml), e.g. [/nadia/engine/dialog/d1/xml] (/nadia/engine/dialog/d1/xml)
