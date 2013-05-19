@@ -42,10 +42,11 @@ Once a dialogue has been created, you can get more detailed information on
 
 Moreover, you can get information about the active sessions under [/nadia/engine/status] (/nadia/engine/status).
 
-### CURL
+### cURL
 If you want to test the communication process without programming your own client or using the existing web-interface, you may use `curl` like so:
 
-1. First start the server with the REST interface: `java -jar nadia.jar -i rest`
+1. First start the server with the embedded REST interface: `java -jar nadia.jar -i rest`
+    - Alternatively you may start the REST service by deploying the war-file to your application server
 2. Initialise the dialogue with `curl -k -i -X POST https://localhost:8080/nadia/engine/dialog`
     - the parameter k disables SSL verification and may be necessary in case of an unsigned SSL certificate
     - the parameter i displays not only the content but also the header. Remember that we are interested in the location.
