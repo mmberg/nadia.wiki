@@ -104,3 +104,36 @@ The name after the percentage sign refers to the ITO where the user has been ask
 Moreover, we don't want the system to just say the temperature. Instead we expect a full sentence. That's why we need to change the `utteranceTemplate` in the constructor:
 
 		HTTPAction httpaction=new HTTPAction("The temperature in %getWeatherCity is #result degrees.");
+
+If we combine this with an ITO the resulting XML may look like this:
+
+	<task name="getWeatherInformation">
+         <selector>
+            <bagOfWordsTaskSelector>
+               <word>weather</word>
+               <word>forecast</word>
+               <word>temperature</word>
+            </bagOfWordsTaskSelector>
+         </selector>
+         <itos>
+            <ito name="getWeatherCity">
+               <AQD>
+                  <type>
+                     <answerType>fact.named_entity.non_animated.location.city</answerType>
+                  </type>
+               </AQD>
+               <fallback_question>For which city do you want to know the weather?</fallback_question>
+               <useLG>false</useLG>
+            </ito>
+         </itos>
+         <action>
+            <httpAction>
+               <returnAnswer>true</returnAnswer>
+               <utteranceTemplate>The temperature in %getWeatherCity is #result degrees.</utteranceTemplate>
+               <method>get</method>
+               <params>q=%getWeatherCity&amp;mode=xml&amp;units=metric</params>
+               <url>http://api.openweathermap.org/data/2.5/weather</url>
+               <xpath>/current/temperature/@value</xpath>
+            </httpAction>
+         </action>
+      </task>
