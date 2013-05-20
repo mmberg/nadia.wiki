@@ -93,6 +93,8 @@ you can add a bag of words:
 	bagOfWords = new ArrayList<String>(Arrays.asList("weather","forecast", "temperature"));
 	task1.setSelector(new BagOfWordsTaskSelector(bagOfWords));
 
+XML:
+
          <selector>
             <bagOfWordsTaskSelector>
                <word>weather</word>
