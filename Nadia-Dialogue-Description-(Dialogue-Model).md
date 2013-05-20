@@ -94,12 +94,12 @@ To get the weather from openweathermap.org you need to access the following URL:
 		httpaction.setMethod("get");
 		httpaction.setParams("q=London&mode=xml");
 		httpaction.setXpath("//current/temperature[@value]");
-		task1.setAction(httpaction); //assuming we task1 has been created before
+		task1.setAction(httpaction); //assuming task1 has been created before
 
 Of course we do not want to always get the weather in London. That's why we use the name of the city that the user has mentioned before:
 
 		httpaction.setParams("q=%getWeatherCity&mode=xml");
 
-Moreover we don't want the system to just say the temperature. Instead we expect a full sentence. That's why we need to change the `utteranceTemplate` in the constructor:
+The name after the percentage sign refers to the ITO where the user has been asked for the city name. Moreover , we don't want the system to just say the temperature. Instead we expect a full sentence. That's why we need to change the `utteranceTemplate` in the constructor:
 
 		HTTPAction httpaction=new HTTPAction("The temperature in %getWeatherCity will be #result degrees.");
