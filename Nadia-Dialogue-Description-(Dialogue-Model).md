@@ -84,9 +84,22 @@ At this point we also did not make use of language generation and instead used t
 ##Selectors
 If you have more than one task, the system needs to decide which task to use. This decision can be made with the help of task selectors. At the moment this is a simple list of keywords (bag of words).
 
+After you have created a task,
+
 	Task task1=new Task("getWeatherInformation");
+
+you can add a bag of words:
+
 	bagOfWords = new ArrayList<String>(Arrays.asList("weather","forecast", "temperature"));
 	task1.setSelector(new BagOfWordsTaskSelector(bagOfWords));
+
+         <selector>
+            <bagOfWordsTaskSelector>
+               <word>weather</word>
+               <word>forecast</word>
+               <word>temperature</word>
+            </bagOfWordsTaskSelector>
+         </selector>
 
 ##Actions
 A dialogue system needs to do something of course. We want to carry out a certain action. Often this is the execution of a parameterised query to get information like the weather in a specific city. To execute actions, we use action objects. At the moment we have three different types:
