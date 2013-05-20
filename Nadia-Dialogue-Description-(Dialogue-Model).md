@@ -86,3 +86,20 @@ A dialogue system needs to do something of course. We want to carry out a certai
 * Java Class Loader (JavaAction): load and execute a compiled java class
 * Groovy (GroovyAction): write a Groovy Script
 * HTTP (HTTPAction): send a POST or GET request, get an XML answer and extract the result via XPath
+
+To get the weather from openweathermap.org you need to access the following URL: <http://api.openweathermap.org/data/2.5/weather?q=London&mode=xml>. We can realise that by using an HTTP Action:
+
+		HTTPAction httpaction=new HTTPAction("#result");
+		httpaction.setUrl("http://api.openweathermap.org/data/2.5/weather");
+		httpaction.setMethod("get");
+		httpaction.setParams("q=London&mode=xml");
+		httpaction.setXpath("//current/temperature[@value]");
+		task1.setAction(httpaction); //assuming we task1 has been created before
+
+Of course we do not want to always get the weather in London. That's why we use the name of the city that the user has mentioned before:
+
+		httpaction.setParams("q=%getWeatherCity&mode=xml");
+
+Moreover we don't want the system to just say the temperature. Instead we expect a full sentence. That's why we need to change the `utteranceTemplate` in the constructor:
+
+		HTTPAction httpaction=new HTTPAction("The temperature in %getWeatherCity will be #result degrees.");
