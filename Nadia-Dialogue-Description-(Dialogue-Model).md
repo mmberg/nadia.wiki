@@ -100,6 +100,7 @@ Of course we do not want to always get the weather in London. That's why we use 
 
 		httpaction.setParams("q=%getWeatherCity&mode=xml");
 
-The name after the percentage sign refers to the ITO where the user has been asked for the city name. Moreover , we don't want the system to just say the temperature. Instead we expect a full sentence. That's why we need to change the `utteranceTemplate` in the constructor:
+The name after the percentage sign refers to the ITO where the user has been asked for the city name, i.e. percentage signs introduce references to ITOs and sharps refer to the name of the result variable. For HTTPActions this is always `result`. 
+Moreover, we don't want the system to just say the temperature. Instead we expect a full sentence. That's why we need to change the `utteranceTemplate` in the constructor:
 
 		HTTPAction httpaction=new HTTPAction("The temperature in %getWeatherCity will be #result degrees.");
