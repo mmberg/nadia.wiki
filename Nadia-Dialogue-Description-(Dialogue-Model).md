@@ -92,15 +92,15 @@ To get the weather from openweathermap.org you need to access the following URL:
 		HTTPAction httpaction=new HTTPAction("#result");
 		httpaction.setUrl("http://api.openweathermap.org/data/2.5/weather");
 		httpaction.setMethod("get");
-		httpaction.setParams("q=London&mode=xml");
-		httpaction.setXpath("//current/temperature[@value]");
+		httpaction.setParams("q=London&mode=xml&units=metric");
+		httpaction.setXpath("/current/temperature/@value");
 		task1.setAction(httpaction); //assuming task1 has been created before
 
 Of course we do not want to always get the weather in London. That's why we use the name of the city that the user has mentioned before:
 
-		httpaction.setParams("q=%getWeatherCity&mode=xml");
+		httpaction.setParams("q=%getWeatherCity&mode=xml&units=metric");
 
 The name after the percentage sign refers to the ITO where the user has been asked for the city name, i.e. percentage signs introduce references to ITOs and sharps refer to the name of the result variable. For HTTPActions this is always `result`. 
 Moreover, we don't want the system to just say the temperature. Instead we expect a full sentence. That's why we need to change the `utteranceTemplate` in the constructor:
 
-		HTTPAction httpaction=new HTTPAction("The temperature in %getWeatherCity will be #result degrees.");
+		HTTPAction httpaction=new HTTPAction("The temperature in %getWeatherCity is #result degrees.");
