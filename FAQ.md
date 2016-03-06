@@ -25,11 +25,11 @@ Of course. The Nadia dialogue engine just runs a dialogue description based on a
 If you do not provide a dialogue description on startup, an example dialogue will be loaded (the one that you probably know).
 If you want to create your own dialog, use the nadia-model (see question 8) to create your own dialogue as XML-file. Then start Nadia with the command line parameter -f and type in the path to the XML file.
 
-**8. How can I run nadia-model (from the command line)?
+**8. How can I run nadia-model (from the command line)?**
 You can't. It is intended to be used as a library. 
 Though there is a quick and dirty way: Extend the library with your own code, i.e. download the source code and create a new package with a new class with a main-method. Actually, I have already done that :-P Have a look at the package net.mmberg.nadia.test
 
 But here's the intended way: Compile nadia-model as a jar-file, create a new Java project, include the nadia-model.jar and the two libraries (org.eclipse.persistence.core_2.4.1.v20121003-ad44345.jar, org.eclipse.persistence.moxy_2.4.1.v20121003-ad44345.jar) that you find in the lib-folder of nadia-model. Now create a new Java class with a main-method, code a new dialogue and don't forget to call the save-method. Then run the application within your IDE and an XML-file will be created.
 
-**9. I don't know how to begin coding the dialogue...***
+**9. I don't know how to begin coding the dialogue...**
 Once you have setup your own Java project with the nadia-model library as described in question 8, create a new Java file with a main-method. Then follow these instructions: https://github.com/mmberg/nadia/wiki/Nadia-Dialogue-Description-(Dialogue-Model)
